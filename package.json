@@ -1,0 +1,17 @@
+{
+  "name": "sparkvoice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI realtime voice conversation monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run -ws build",
+    "dev": "npm run -ws dev",
+    "lint": "npm run -ws lint",
+    "typecheck": "npm run -ws typecheck",
+    "load-test": "node scripts/load-test.mjs"
+  }
+}

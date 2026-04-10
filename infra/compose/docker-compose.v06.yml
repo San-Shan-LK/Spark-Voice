@@ -1,0 +1,60 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sparkvoice
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  server:
+    image: node:20
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -w @sparkvoice/server"
+    volumes:
+      - ../../:/app
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OPENAI_ASR_MODEL: ${OPENAI_ASR_MODEL:-whisper-1}
+      OPENAI_TTS_MODEL: ${OPENAI_TTS_MODEL:-gpt-4o-mini-tts}
+      OPENAI_TTS_VOICE: ${OPENAI_TTS_VOICE:-alloy}
+      POSTGRES_URL: postgresql://postgres:postgres@postgres:5432/sparkvoice
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-sparkvoice-dev-secret}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+      PORT: 3001
+      NODE_ENV: development
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+      - redis
+
+  web:
+    image: node:20
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -w @sparkvoice/web"
+    volumes:
+      - ../../:/app
+    environment:
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+
+volumes:
+  postgres_data:
+  redis_data:

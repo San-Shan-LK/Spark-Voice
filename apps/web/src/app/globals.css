@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1220;
+  color: #e6edf3;
+}
+
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+  max-width: 360px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+input {
+  border: 1px solid #32425a;
+  background: #111b2d;
+  color: #e6edf3;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+select {
+  border: 1px solid #32425a;
+  background: #111b2d;
+  color: #e6edf3;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid #32425a;
+}
+
+.card {
+  border: 1px solid #26374e;
+  background: #111b2d;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.message-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.message-item {
+  border: 1px solid #2b3e58;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.role-user {
+  background: #13233a;
+}
+
+.role-assistant {
+  background: #102919;
+}
+
+.role-system {
+  background: #2a2338;
+}
+
+.message-meta {
+  margin: 0 0 6px 0;
+  color: #9fb0c3;
+  font-size: 12px;
+}
+
+.hint {
+  color: #99a9bb;
+}
+
+.error {
+  color: #ff7b72;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #32425a;
+  background: #13233a;
+  color: #e6edf3;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+pre {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #111b2d;
+  border: 1px solid #26374e;
+  min-height: 200px;
+  white-space: pre-wrap;
+}
